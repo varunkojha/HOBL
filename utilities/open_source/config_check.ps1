@@ -1126,17 +1126,21 @@ elseif ($PostRun) {
 }
 # Static system configuration
 else { 
+    # Specified in profile
+    # Owner
+    Write-KeyVal "Owner" ""
+    # Comments
+    Write-KeyVal "Comments" ""
     # Study Type
-    # Filled in by automation
     Write-KeyVal "Study Type" ""
-
     # Accessories
-    # TODO: access from database
     Write-KeyVal "Accessories" ""
-
     # Hardware Version
-    # TODO: access from database
     Write-KeyVal "Hardware Version" ""
+    # Hardware Type
+    Write-KeyVal "Hardware Type" ""
+    # Screen Size
+    Write-KeyVal "Screen Size (in)" ""
 
     # Product
     if (!$Win32_ComputerSystem) { $global:Win32_ComputerSystem = @(Get-WmiObject Win32_ComputerSystem) }
